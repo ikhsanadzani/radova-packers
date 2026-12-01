@@ -22,7 +22,6 @@
   --surface-card: #FFFFFF;
   --surface-subtle: #F7F6FF;
   --surface-dock: #F0EFFC;
-  --surface-header: rgba(255, 255, 255, 0.82);
 
   --text-primary: #0E0347;
   --text-heading: #A10000;
@@ -36,6 +35,7 @@
   --font-body: "Roboto Variable", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --pad-x: 1rem;
   --container-max: 100%;
 }
@@ -46,7 +46,6 @@
   --surface-card: #150B52;
   --surface-subtle: #150B52;
   --surface-dock: #0E0347;
-  --surface-header: rgba(11, 7, 17, 0.88);
 
   --text-primary: #FFFFFF;
   --text-heading: #FFFFFF;
@@ -131,7 +130,6 @@ button {
 
 /* 3. LAYOUT (Unified Container System)
    -------------------------------------------------------------------------- */
-.site-header,
 main,
 .site-footer {
   padding-inline: max(var(--pad-x), calc((100% - var(--container-max)) / 2));
@@ -149,206 +147,8 @@ main {
     var(--surface-page);
 }
 
-/* 4. COMPONENTS
+/* 4. COMPONENTS (Navbar removed per user request)
    -------------------------------------------------------------------------- */
-
-/* Header & Navigation */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  min-height: 48px;
-  padding-block: 0.65rem;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  background: var(--surface-header);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-bottom: 1px solid var(--border-line);
-}
-
-.brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  flex-shrink: 0;
-}
-
-.brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  object-fit: contain;
-}
-
-.brand-name {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--navy-900);
-}
-
-:root[data-theme="dark"] .brand-name {
-  color: var(--white);
-}
-
-.header-menu {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-left: auto;
-}
-
-.nav-list {
-  display: flex;
-  align-items: center;
-  list-style: none;
-  gap: 1.125rem;
-}
-
-.nav-list a {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--navy-900);
-  padding: 0.25rem 0.125rem;
-  border-bottom: 2px solid transparent;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.nav-list a:hover {
-  opacity: 0.78;
-}
-
-.nav-list a[aria-current="page"] {
-  font-weight: 700;
-  color: var(--red-900);
-  border-bottom-color: var(--red-600);
-}
-
-:root[data-theme="dark"] .nav-list a {
-  color: var(--white);
-}
-
-:root[data-theme="dark"] .nav-list a[aria-current="page"] {
-  color: var(--white);
-  border-bottom-color: var(--red-600);
-}
-
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* Theme & Lang Controls */
-button.btn-theme {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid var(--border-card);
-  background: var(--surface-subtle);
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 0.2s ease;
-}
-
-button.btn-theme:hover {
-  transform: scale(1.05);
-}
-
-button.btn-theme .icon-moon {
-  display: none;
-}
-
-:root[data-theme="dark"] button.btn-theme .icon-sun {
-  display: none;
-}
-
-:root[data-theme="dark"] button.btn-theme .icon-moon {
-  display: block;
-}
-
-button.btn-lang {
-  height: 36px;
-  padding: 0 0.75rem;
-  border-radius: 16px;
-  border: 1px solid var(--border-card);
-  background: var(--surface-subtle);
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  transition: transform 0.2s ease;
-}
-
-button.btn-lang:hover {
-  transform: translateY(-1px);
-}
-
-/* Mobile Nav Toggle */
-.nav-toggle {
-  display: none;
-  width: 38px;
-  height: 38px;
-  margin-left: auto;
-  border-radius: 10px;
-  border: 1px solid var(--border-card);
-  background: var(--surface-subtle);
-  color: var(--text-primary);
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 767px) {
-  .nav-toggle {
-    display: inline-flex;
-  }
-
-  .header-menu {
-    display: none;
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: 58px;
-    height: calc(100dvh - 58px);
-    background: var(--surface-page);
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1.5rem var(--pad-x);
-    gap: 1.25rem;
-    overflow-y: auto;
-    border-top: 1px solid var(--border-line);
-    z-index: 99;
-  }
-
-  .header-menu.is-open {
-    display: flex;
-  }
-
-  .nav-list {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-  }
-
-  .nav-list a {
-    display: block;
-    padding: 0.75rem 0.5rem;
-    font-size: 1rem;
-    border-bottom: 1px solid var(--border-line);
-  }
-
-  .header-controls {
-    flex-wrap: wrap;
-    padding-top: 0.5rem;
-  }
-}
 
 /* 5. PAGE LAYOUT (as on the Manual page: banner, panel, content and sidebar cards)
    -------------------------------------------------------------------------- */
@@ -430,7 +230,7 @@ button.btn-lang:hover {
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 4px 16px rgba(219, 0, 15, 0.24);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
 }
 
 .download-btn:hover {
@@ -457,7 +257,7 @@ button.btn-lang:hover {
   border-radius: 999px;
   color: var(--white);
   background: rgba(255, 255, 255, 0.12);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
 }
 
 .icon-btn:hover {
@@ -543,7 +343,7 @@ button.btn-lang:hover {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
 }
 
 .panel .item:hover {
@@ -646,7 +446,7 @@ button.btn-lang:hover {
   border-radius: 20px;
   padding: 1.25rem;
   position: sticky;
-  top: 76px;
+  top: 1.5rem;
 }
 
 .sidebar-title {
@@ -684,13 +484,13 @@ button.btn-lang:hover {
   padding: 0.6rem 0.85rem;
   border-radius: 12px;
   border: 1px solid transparent;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: transform 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
 }
 
 .pagelist .parent:hover {
   background: var(--surface-card);
   border-color: var(--border-card);
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
 .pagelist .parent .icons {
@@ -856,4 +656,11 @@ button.btn-lang:hover {
   line-height: 1.65;
   color: var(--text-primary);
   margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
