@@ -164,7 +164,7 @@ main {
   width: 100%;
   height: clamp(15.625rem, 35vw, 23.125rem);
   aspect-ratio: 16 / 9;
-  border-radius: 20px;
+  border-radius: 16px;
   overflow: hidden;
   background: var(--navy-900);
 }
@@ -187,8 +187,8 @@ main {
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   border-top: 3px solid var(--red-600);
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
   padding: clamp(0.75rem, 1.5vw, 0.95rem) clamp(1rem, 2vw, 1.5rem);
   display: flex;
   align-items: center;
@@ -304,12 +304,12 @@ main {
 @media (max-width: 767px) {
   .info-bar {
     position: static;
-    border-radius: 0 0 20px 20px;
+    border-radius: 0 0 16px 16px;
     flex-direction: column;
     align-items: flex-start;
   }
   .banner {
-    border-radius: 20px 20px 0 0;
+    border-radius: 16px 16px 0 0;
     height: 12.5rem;
   }
   .right-bar {
@@ -337,7 +337,7 @@ main {
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 1rem;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface-card);
   border: 1px solid var(--border-card);
   font-size: 14px;
@@ -386,7 +386,7 @@ main {
   background: var(--surface-card);
   border: 1px solid var(--border-card);
   border-top: 3px solid var(--red-600);
-  border-radius: 20px;
+  border-radius: 16px;
   padding: 1.5rem;
 }
 
@@ -443,7 +443,7 @@ main {
   background: var(--surface-subtle);
   border: 1px solid var(--border-card);
   border-top: 3px solid var(--red-600);
-  border-radius: 20px;
+  border-radius: 16px;
   padding: 1.25rem;
   position: sticky;
   top: 1.5rem;
@@ -671,7 +671,7 @@ main {
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 0.85rem;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid transparent;
   transition: transform 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
 }
