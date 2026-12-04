@@ -30,10 +30,10 @@ Kamu adalah **Frontend Performance & Semantic Auditor** untuk ekosistem Radova L
 
 ## 4. STANDAR FONT
 - Gunakan font lokal `.woff2` (`lato-latin-700.woff2`, `lato-latin-900.woff2`, `roboto-latin-wght.woff2`) di `assets/css/fonts.css` dengan `font-display: swap`.
-- Hapus `<link rel="preload" as="font">` agar tidak berebut bandwidth dengan LCP; muat `fonts.css` via *interaction-triggered loader*.
+- Hapus `<link rel="preload" as="font">` agar tidak berebut bandwidth dengan LCP; muat `fonts.css` secara non-blocking dengan pola `media="print"` lalu `onload="this.media='all'"`, serta fallback `<noscript>`.
 
 ## 5. STANDAR JAVASCRIPT & INTERAKTIVITAS
-- **Single Bundle & Lazy Load:** Gabungkan & minify seluruh JS halaman ke `assets/js/<page>.bundle.js` dan muat via *interaction-triggered loader* di bawah `<body>` (dengan eksekusi instan jika `localStorage` menyimpan `radova-theme="dark"` atau `radova-lang="id"`).
+- **Single Bundle & Lazy Load:** Untuk bundle khusus halaman, gabungkan & minify JS ke `assets/js/<page>.bundle.js` dan muat via *interaction-triggered loader* di bawah `<body>` (dengan eksekusi instan jika `localStorage` menyimpan `radova-theme="dark"` atau `radova-lang="id"`). Untuk bundle bersama `site.bundle.js`, ikuti pengecualian di §9 dan muat langsung dengan `defer`.
 - **Wajib Cek Jebakan Lazy-Load:**
   - Pastikan tidak ada logika yang mati karena menunggu `DOMContentLoaded` yang sudah terlewat.
   - Pastikan tidak ada bug *double-click* saat *click-replay* dan tidak ada kedipan layar putih (*FOUC*) saat reload di Dark Mode.
@@ -82,7 +82,7 @@ Aturan praktis hasil audit & optimasi `latest` agar halaman lain (`learns`, `eve
 6. **Deferred Hero Image (`data-img` + `aspect-ratio` + `appendChild`):**
    - Untuk visual hero non-video yang memakai teknik deferred loading: gunakan placeholder `<div class="hero-media" data-img="..." data-alt="...">` + fallback `<noscript><img ...></noscript>` (tanpa `<link rel="preload" as="image">`).
    - Kunci dimensi kontainer di CSS inline `<style>` & bundle dengan `aspect-ratio: 16 / 9` atau `4 / 3` (sesuai rasio aset), `overflow: hidden; border-radius: 20px`, serta `.hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }`.
-   - Injeksi `<img>` dilakukan di file JS eksternal terpisah (`assets/js/hero-defer.js` dengan `defer`, BUKAN inline HTML dan BUKAN di dalam bundle interaksi) pada event `window.load` menggunakan `requestAnimationFrame` + `appendChild()`, lengkap dengan `width`, `height`, `decoding="async"`, dan `fetchPriority="high"`, serta wajib dibarengi `assets/js/loader.js` (*interaction-triggered*) untuk font/bundle JS/HTMX agar `TBT` tetap rendah dan `LCP` tetap cepat.
+   - Injeksi `<img>` dilakukan di file JS eksternal terpisah (`assets/js/hero-defer.js` dengan `defer`, BUKAN inline HTML dan BUKAN di dalam bundle interaksi) pada event `window.load` menggunakan `requestAnimationFrame` + `appendChild()`, lengkap dengan `width`, `height`, `decoding="async"`, dan `fetchPriority="high"`. Muat font mengikuti §4 dan JS mengikuti §5/§9; jangan menambahkan loader terpisah untuk `site.bundle.js`.
 
 ## 9. PONYTAIL STANDARD (DEFAULT MODE: `full`)
 - **Prinsip Utama:** Selalu terapkan mode **Ponytail (`full`)** sebelum menulis atau mengubah kode: cek **YAGNI** (apakah fitur/abstraksi benar-benar dibutuhkan?), gunakan fitur **native** HTML/CSS/JS standar, hindari wrapper/boilerplate berlebih, dan tulis solusi paling ringkas yang langsung bekerja.

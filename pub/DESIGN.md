@@ -50,7 +50,7 @@ Seluruh halaman ekosistem (`learns`, `events`, `latest`, `about`) wajib merujuk 
 - **Heading (`--font-heading`):** `"Lato", system-ui, -apple-system, sans-serif` (weight `700`, `900`)
 - **Body (`--font-body`):** `"Roboto Variable", system-ui, -apple-system, sans-serif` (weight `400`–`700`)
 - **Monospace (`--font-mono`):** `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
-- **Loading:** Font lokal `.woff2` (`lato-latin-700.woff2`, `lato-latin-900.woff2`, `roboto-latin-wght.woff2`) di `assets/css/fonts.css` dengan `font-display: swap`, dimuat via *interaction-triggered loader* (`loader.js`). Tidak boleh ada `<link rel="preload" as="font">`.
+- **Loading:** Font lokal `.woff2` (`lato-latin-700.woff2`, `lato-latin-900.woff2`, `roboto-latin-wght.woff2`) di `assets/css/fonts.css` dengan `font-display: swap`, dimuat non-blocking (`media="print"` lalu `onload="this.media='all'"`) dengan fallback `<noscript>`. Tidak boleh ada `<link rel="preload" as="font">`.
 
 ### Type Scale (`guideline-radova` + Homepage)
 - **Heading (`Lato` di produksi Homepage, scale `H1–H6`):**
@@ -130,4 +130,4 @@ padding-inline: max(var(--pad-x), calc((100% - var(--container-max)) / 2));
 1. **CSS Delivery:** Inline critical `<style>` (termasuk `button.btn-theme` dan `:root[data-theme="dark"] .site-header` untuk `CLS = 0` & bebas FOUC) + `<page>-below.css` non-blocking (`media="print" onload="this.media='all'"` + fallback `<noscript>`).
 2. **Cascade Order:** `tokens → base → layout → components → page → atomic` (`atomic.css` 1 class = 1 properti, nol class tak terpakai).
 3. **Motion:** Hanya transisi `transform` dan `opacity`. Dilarang `transition: all`, dan dilarang animasi `opacity: 0` / `filter: blur(...)` pada elemen LCP.
-4. **JavaScript:** Pure Vanilla JS di-bundle ke `assets/js/<page>.bundle.js` dan dimuat oleh `assets/js/loader.js` pada interaksi pertama (atau langsung jika `radova-theme="dark"` / `radova-lang="id"`).
+4. **JavaScript:** Gunakan satu bundle Vanilla JS bersama, `assets/js/site.bundle.js`, langsung dengan `defer`. Jika halaman benar-benar membutuhkan bundle khusus, muat `assets/js/<page>.bundle.js` dengan interaction-triggered loader (atau langsung jika `radova-theme="dark"` / `radova-lang="id"`); jangan menambahkan loader terpisah untuk bundle bersama.
