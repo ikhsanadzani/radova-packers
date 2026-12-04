@@ -441,15 +441,14 @@ main {
   flex-shrink: 0;
   order: 2;
   background: var(--surface-subtle);
-  border: 1px solid var(--border-card);
-  border-top: 3px solid var(--red-600);
-  border-radius: 20px;
+  border-radius: 8px;
   padding: 1.25rem;
   position: sticky;
   top: 1.5rem;
 }
 
 .sidebar-title {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -458,7 +457,16 @@ main {
   color: var(--text-heading);
   padding-bottom: 0.75rem;
   margin-bottom: 0.875rem;
-  border-bottom: 2px solid var(--red-600);
+}
+
+.sidebar-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--red-600);
 }
 
 .sidebar-title svg {
@@ -482,14 +490,12 @@ main {
   align-items: center;
   gap: 0.625rem;
   padding: 0.6rem 0.85rem;
-  border-radius: 12px;
-  border: 1px solid transparent;
+  border-radius: 4px;
   transition: transform 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
 }
 
 .pagelist .parent:hover {
   background: var(--surface-card);
-  border-color: var(--border-card);
   transform: translateX(3px);
 }
 
@@ -506,7 +512,6 @@ main {
 
 .pagelist .parent.is-active {
   background: var(--surface-card);
-  border-color: var(--red-600);
 }
 
 :root[data-theme="dark"] .pagelist .parent.is-active {
